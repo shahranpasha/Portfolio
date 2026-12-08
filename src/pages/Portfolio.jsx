@@ -41,6 +41,24 @@ const projects = [
     live: "https://buyeco.com/",
   },
   {
+  title: "Harborview Health Website",
+  subtitle: "Modern Healthcare Website UI/UX Experience",
+  image: "/projects/hos.png",
+  client: "Personal Project",
+  time: "2 Months",
+  tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS",
+  live: "https://harborviewhealth.netlify.app/",
+},
+{
+  title: "FORGE Athletic Club Website",
+  subtitle: "Premium Fitness & Gym Website UI/UX Experience",
+  image: "/projects/gym.png",
+  client: "Personal Project",
+  time: "2 Months",
+  tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS",
+  live: "https://forgegymweb.netlify.app/",
+},
+  {
     title: "LUMINA Restaurant Website",
     subtitle: "Premium Restaurant UI/UX Experience",
     image: "/projects/e.png",
@@ -49,6 +67,7 @@ const projects = [
     tech: "React, Node.js, Express.js, MongoDB, Tailwind CSS",
     live: "https://demorestaurant-web.netlify.app/",
   },
+  
 
   {
     title: "Hospital Management System",
