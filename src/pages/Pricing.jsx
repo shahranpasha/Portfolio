@@ -1,16 +1,18 @@
+
 import {
   Check,
   Crown,
   Rocket,
   Sparkles,
   Zap,
+  ArrowRight,
 } from "lucide-react";
 
 import Contact from "./Contact";
 
 const plans = [
   {
-    icon: <Zap size={30} />,
+    icon: <Zap size={24} />,
     name: "Basic",
     price: "₹1,400",
     pages: "1 - 2 Pages",
@@ -25,11 +27,10 @@ const plans = [
     button: "Get Started",
     popular: true,
   },
-
   {
-    icon: <Sparkles size={30} />,
+    icon: <Sparkles size={24} />,
     name: "Starter",
-    price: "₹3,500",
+    price: "₹4,999",
     pages: "1 - 5 Pages",
     desc: "Perfect for personal brands and startups.",
     features: [
@@ -41,11 +42,10 @@ const plans = [
     button: "Get Started",
     popular: false,
   },
-
   {
-    icon: <Rocket size={30} />,
+    icon: <Rocket size={24} />,
     name: "Professional",
-    price: "₹9,999",
+    price: "₹12,499",
     pages: "5 - 9 Pages",
     desc: "Best for businesses and growing brands.",
     features: [
@@ -58,9 +58,8 @@ const plans = [
     button: "Get Started",
     popular: true,
   },
-
   {
-    icon: <Crown size={30} />,
+    icon: <Crown size={24} />,
     name: "Enterprise",
     price: "Custom",
     pages: "10+ Pages",
@@ -79,442 +78,183 @@ const plans = [
 ];
 
 const Pricing = () => {
-
-  /* SCROLL TO CONTACT */
   const scrollToContact = () => {
-
     const section = document.getElementById("contact");
 
     if (section) {
-
       section.scrollIntoView({
         behavior: "smooth",
+        block: "start",
       });
-
     }
-
   };
 
   return (
+    <main className="bg-white text-black dark:bg-[#0A0A0A] dark:text-white transition-colors duration-300">
 
-    <section
-      className="
-      relative
+      {/* PRICING SECTION */}
+      <section className="relative px-6 md:px-12 lg:px-20 pt-32 pb-24">
 
-      min-h-screen
+        <div className="max-w-7xl mx-auto">
 
-      pt-28
-      pb-20
+          {/* SECTION HEADING */}
+          <div className="max-w-3xl mx-auto text-center">
 
-      px-4 md:px-10
-
-      overflow-hidden
-
-      bg-[#f5f5f7]
-      dark:bg-[#070b1a]
-      "
-    >
-
-      {/* GRID */}
-      <div
-        className="
-        absolute inset-0
-
-        opacity-[0.04]
-
-        [background-size:40px_40px]
-
-        [background-image:
-        linear-gradient(to_right,#ffffff_1px,transparent_1px),
-        linear-gradient(to_bottom,#ffffff_1px,transparent_1px)]
-        "
-      />
-
-      {/* BLUR */}
-      <div
-        className="
-        absolute
-
-        top-32
-        left-1/2
-
-        -translate-x-1/2
-
-        w-[500px]
-        h-[500px]
-
-        bg-cyan-500/10
-
-        blur-[120px]
-
-        rounded-full
-        "
-      />
-
-      <div
-        className="
-        relative z-10
-
-        max-w-7xl
-        mx-auto
-        "
-      >
-
-        {/* HEADING */}
-        <div className="text-center">
-
-          <p
-            className="
-            text-cyan-500
-
-            uppercase
-            tracking-[5px]
-
-            text-sm
-            font-semibold
-            "
-          >
-            Pricing
-          </p>
-
-          <h2
-            className="
-            mt-5
-
-            text-4xl md:text-6xl
-            font-black
-
-            text-zinc-900
-            dark:text-white
-            "
-          >
-            Simple Pricing Plans
-          </h2>
-
-          <p
-            className="
-            mt-6
-
-            max-w-2xl
-            mx-auto
-
-            text-base md:text-lg
-
-            text-zinc-600
-            dark:text-zinc-400
-            "
-          >
-            Flexible pricing for startups,
-            businesses and premium full stack projects.
-          </p>
-
-        </div>
-
-        {/* CARDS */}
-        <div
-          className="
-          mt-20
-
-          grid grid-cols-1
-          lg:grid-cols-3
-
-          gap-8
-          "
-        >
-
-          {plans.map((plan, index) => (
-
-            <div
-              key={index}
-              className={`
-              relative
-
-              rounded-[35px]
-
-              border
-
-              backdrop-blur-xl
-
-              p-8
-
-              overflow-hidden
-
-              transition-all duration-500
-
-              hover:-translate-y-3
-
-              ${
-                plan.popular
-                  ? `
-                  border-cyan-500/40
-
-                  bg-gradient-to-b
-                  from-cyan-500/10
-                  to-blue-500/5
-
-                  scale-[1.03]
-
-                  shadow-[0_20px_80px_rgba(6,182,212,0.18)]
-                  `
-                  : `
-                  border-black/10
-                  dark:border-white/10
-
-                  bg-white/80
-                  dark:bg-white/[0.03]
-                  `
-              }
-              `}
-            >
-
-              {/* POPULAR */}
-              {plan.popular && (
-
-                <div
-                  className="
-                  absolute
-
-                  top-5
-                  right-5
-
-                  px-4 py-2
-
-                  rounded-full
-
-                  bg-cyan-500
-
-                  text-white
-                  text-xs
-                  font-bold
-
-                  uppercase
-                  tracking-[2px]
-                  "
-                >
-                  Popular
-                </div>
-
-              )}
-
-              {/* ICON */}
-              <div
-                className={`
-                w-16 h-16
-
-                rounded-3xl
-
-                flex items-center justify-center
-
-                ${
-                  plan.popular
-                    ? `
-                    bg-cyan-500
-                    text-white
-                    `
-                    : `
-                    bg-black/[0.05]
-                    dark:bg-white/[0.05]
-
-                    text-cyan-500
-                    `
-                }
-                `}
-              >
-                {plan.icon}
-              </div>
-
-              {/* NAME */}
-              <h3
-                className="
-                mt-8
-
-                text-2xl
-                font-bold
-
-                text-zinc-900
-                dark:text-white
-                "
-              >
-                {plan.name}
-              </h3>
-
-              {/* DESC */}
-              <p
-                className="
-                mt-3
-
-                text-sm
-                leading-relaxed
-
-                text-zinc-600
-                dark:text-zinc-400
-                "
-              >
-                {plan.desc}
+            <div className="flex items-center justify-center gap-3 mb-7">
+              <span className="w-8 h-[2px] bg-blue-500" />
+              <p className="text-blue-600 dark:text-blue-400 text-xs font-semibold uppercase tracking-[3px]">
+                Pricing & Packages
               </p>
-
-              {/* PRICE */}
-              <div className="mt-8">
-
-                <h2
-                  className="
-                  text-4xl md:text-5xl
-                  font-black
-
-                  text-zinc-900
-                  dark:text-white
-                  "
-                >
-                  {plan.price}
-                </h2>
-
-                <p
-                  className="
-                  mt-2
-
-                  text-sm
-
-                  text-zinc-500
-                  "
-                >
-                  One Time Payment
-                </p>
-
-                {/* PAGES */}
-                <div
-                  className="
-                  mt-4
-
-                  inline-flex
-                  items-center
-
-                  px-4 py-2
-
-                  rounded-full
-
-                  bg-cyan-500/10
-
-                  border border-cyan-500/20
-
-                  text-cyan-500
-                  text-sm
-                  font-medium
-                  "
-                >
-                  {plan.pages}
-                </div>
-
-              </div>
-
-              {/* LINE */}
-              <div
-                className="
-                my-8
-
-                h-[1px]
-                w-full
-
-                bg-black/10
-                dark:bg-white/10
-                "
-              />
-
-              {/* FEATURES */}
-              <div className="space-y-4">
-
-                {plan.features.map((feature, i) => (
-
-                  <div
-                    key={i}
-                    className="
-                    flex items-start
-                    gap-3
-                    "
-                  >
-
-                    <div
-                      className="
-                      mt-[2px]
-
-                      text-cyan-500
-                      "
-                    >
-                      <Check size={18} />
-                    </div>
-
-                    <p
-                      className="
-                      text-sm
-
-                      text-zinc-700
-                      dark:text-zinc-300
-                      "
-                    >
-                      {feature}
-                    </p>
-
-                  </div>
-
-                ))}
-
-              </div>
-
-              {/* BUTTON */}
-              <button
-                onClick={scrollToContact}
-                className={`
-                mt-10
-
-                w-full
-
-                py-4
-
-                rounded-2xl
-
-                text-sm
-                font-semibold
-
-                transition-all duration-300
-
-                ${
-                  plan.popular
-                    ? `
-                    bg-cyan-500
-                    hover:bg-cyan-600
-
-                    text-white
-
-                    shadow-[0_10px_40px_rgba(6,182,212,0.35)]
-                    `
-                    : `
-                    border border-black/10
-                    dark:border-white/10
-
-                    hover:border-cyan-500
-
-                    text-zinc-900
-                    dark:text-white
-                    `
-                }
-                `}
-              >
-                {plan.button}
-              </button>
-
+              <span className="w-8 h-[2px] bg-blue-500" />
             </div>
 
-          ))}
+            <h1 className="text-4xl md:text-6xl font-bold tracking-tight leading-tight">
+              Simple Pricing.
+              <span className="block text-blue-500">
+                Powerful Results.
+              </span>
+            </h1>
+
+            <p className="mt-6 text-base md:text-lg leading-8 text-gray-600 dark:text-gray-400">
+              Choose the right package for your business. Transparent
+              pricing, modern design and development solutions
+              built around your goals.
+            </p>
+
+          </div>
+
+          {/* PRICING CARDS */}
+          <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 items-stretch">
+
+            {plans.map((plan) => (
+
+              <article
+                key={plan.name}
+                className={`
+                  relative flex flex-col p-7 md:p-8 rounded-2xl
+                  border transition-all duration-300
+                  hover:-translate-y-1
+                  ${
+                    plan.popular
+                      ? "border-blue-500 bg-blue-50/50 dark:bg-blue-500/[0.06]"
+                      : "border-gray-200 dark:border-white/10 bg-white dark:bg-[#101010]"
+                  }
+                `}
+              >
+
+                {/* POPULAR LABEL */}
+                {plan.popular && (
+                  <div className="absolute top-0 right-7 -translate-y-1/2">
+                    <span className="inline-flex items-center px-3 py-1.5 rounded-md bg-blue-600 text-white text-[10px] font-semibold uppercase tracking-[1.5px]">
+                      Popular Choice
+                    </span>
+                  </div>
+                )}
+
+                {/* PLAN ICON */}
+                <div className="w-12 h-12 flex items-center justify-center rounded-xl bg-blue-600/10 text-blue-600 dark:text-blue-400">
+                  {plan.icon}
+                </div>
+
+                {/* PLAN NAME */}
+                <h2 className="mt-7 text-2xl font-bold text-gray-900 dark:text-white">
+                  {plan.name}
+                </h2>
+
+                <p className="mt-3 text-sm leading-6 text-gray-600 dark:text-gray-400 min-h-[72px]">
+                  {plan.desc}
+                </p>
+
+                {/* PRICE */}
+                <div className="mt-7">
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-4xl font-bold tracking-tight text-gray-900 dark:text-white">
+                      {plan.price}
+                    </span>
+                  </div>
+
+                  <p className="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                    One-time payment
+                  </p>
+
+                  <div className="mt-5 inline-flex items-center gap-2 border-l-2 border-blue-500 pl-3">
+                    <span className="text-sm font-semibold text-gray-800 dark:text-gray-200">
+                      {plan.pages}
+                    </span>
+                  </div>
+                </div>
+
+                {/* DIVIDER */}
+                <div className="my-7 border-t border-gray-200 dark:border-white/10" />
+
+                {/* FEATURES */}
+                <div className="flex-1">
+                  <p className="mb-5 text-[10px] font-semibold uppercase tracking-[2px] text-gray-500">
+                    What's Included
+                  </p>
+
+                  <ul className="space-y-4">
+                    {plan.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-3"
+                      >
+                        <span className="mt-0.5 flex-shrink-0 text-blue-600 dark:text-blue-400">
+                          <Check size={17} strokeWidth={2.5} />
+                        </span>
+
+                        <span className="text-sm leading-6 text-gray-700 dark:text-gray-300">
+                          {feature}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* BUTTON */}
+                <button
+                  type="button"
+                  onClick={scrollToContact}
+                  className={`
+                    mt-9 w-full flex items-center justify-center gap-3
+                    px-5 py-3.5 rounded-lg text-sm font-semibold
+                    transition-all duration-300
+                    ${
+                      plan.popular
+                        ? "bg-blue-600 hover:bg-blue-700 text-white"
+                        : "border border-gray-300 dark:border-white/15 text-gray-900 dark:text-white hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400"
+                    }
+                  `}
+                >
+                  {plan.button}
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </button>
+
+              </article>
+
+            ))}
+
+          </div>
+
+          {/* BOTTOM NOTE */}
+          <div className="mt-12 text-center">
+             <p className="text-xs md:text-sm text-gray-500 dark:text-gray-500">
+    * Domain registration and web hosting charges are not included in the package price.
+    These will be billed separately.
+  </p>
+          </div>
 
         </div>
+      </section>
 
-      </div>
-
+      {/* CONTACT */}
       <Contact />
 
-    </section>
-
+    </main>
   );
-
 };
 
 export default Pricing;

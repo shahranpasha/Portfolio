@@ -97,6 +97,9 @@ const Services = () => {
       className="
       relative
 
+      text-black dark:text-white
+      transition-colors duration-300
+
       min-h-screen
 
       pt-28
@@ -106,8 +109,8 @@ const Services = () => {
 
       overflow-hidden
 
-      bg-[#f5f5f7]
-      dark:bg-[#070b1a]
+      bg-white
+      dark:bg-[#0A0A0A]
       "
     >
 
@@ -116,13 +119,7 @@ const Services = () => {
         className="
         absolute inset-0
 
-        opacity-[0.04]
-
-        [background-size:40px_40px]
-
-        [background-image:
-        linear-gradient(to_right,#ffffff_1px,transparent_1px),
-        linear-gradient(to_bottom,#ffffff_1px,transparent_1px)]
+        opacity-0
         "
       />
 
@@ -131,19 +128,7 @@ const Services = () => {
         className="
         absolute
 
-        top-40
-        left-1/2
-
-        -translate-x-1/2
-
-        w-[500px]
-        h-[500px]
-
-        bg-blue-500/10
-
-        blur-[120px]
-
-        rounded-full
+        hidden
         "
       />
 
@@ -161,7 +146,7 @@ const Services = () => {
 
           <p
             className="
-            text-blue-500
+            text-blue-600 dark:text-blue-400
 
             uppercase
             tracking-[5px]
@@ -223,8 +208,8 @@ const Services = () => {
 
             rounded-[35px]
 
-            bg-white/40
-            dark:bg-white/[0.03]
+            bg-gray-50
+            dark:bg-[#101010]
 
             border border-black/10
             dark:border-white/10
@@ -248,8 +233,8 @@ const Services = () => {
 
             rounded-[35px]
 
-            bg-white/50
-            dark:bg-white/[0.04]
+            bg-gray-50
+            dark:bg-[#101010]
 
             border border-black/10
             dark:border-white/10
@@ -273,15 +258,14 @@ const Services = () => {
             border border-black/10
             dark:border-white/10
 
-            bg-white/80
-            dark:bg-[#0d1224]/90
+            bg-white
+            dark:bg-[#101010]
 
             backdrop-blur-xl
 
             overflow-hidden
 
-            shadow-[0_20px_80px_rgba(0,0,0,0.08)]
-            dark:shadow-[0_20px_80px_rgba(59,130,246,0.08)]
+            shadow-sm dark:shadow-none
             "
           >
 
@@ -331,9 +315,7 @@ const Services = () => {
 
                   rounded-3xl
 
-                  bg-gradient-to-r
-                  from-blue-500
-                  to-cyan-500
+                  bg-blue-600 dark:bg-blue-500
 
                   text-white
 
@@ -370,9 +352,7 @@ const Services = () => {
 
                   rounded-full
 
-                  bg-gradient-to-r
-                  from-blue-500
-                  to-cyan-500
+                  bg-blue-600 dark:bg-blue-500
                   "
                 />
 
@@ -414,18 +394,15 @@ const Services = () => {
 
   rounded-2xl
 
-  bg-gradient-to-r
-  from-blue-500
-  to-cyan-500
+  bg-blue-600
 
-  hover:from-blue-600
-  hover:to-cyan-600
+  hover:bg-blue-700
 
   text-white
   text-sm
   font-semibold
 
-  shadow-[0_10px_40px_rgba(59,130,246,0.35)]
+  shadow-sm hover:shadow-md hover:shadow-blue-600/20
 
   transition-all duration-300
   "
@@ -479,9 +456,7 @@ const Services = () => {
 
                   rounded-full
 
-                  bg-blue-500/10
-
-                  blur-[40px]
+                  hidden
                   "
                 />
 
@@ -495,11 +470,11 @@ const Services = () => {
 
                   rounded-[40px]
 
-                  border border-white/10
+                  border border-gray-200
+                  dark:border-white/10
 
-                  bg-white/[0.04]
-
-                  backdrop-blur-xl
+                  bg-gray-50
+                  dark:bg-[#111111]
 
                   flex items-center justify-center
                   "
@@ -509,7 +484,7 @@ const Services = () => {
                     className="
                     text-[120px]
 
-                    text-blue-500
+                    text-blue-600 dark:text-blue-400
                     "
                   >
                     {services[current].icon}
@@ -546,11 +521,11 @@ const Services = () => {
                 dark:border-white/10
 
                 bg-white
-                dark:bg-white/[0.06]
+                dark:bg-[#101010]
 
                 flex items-center justify-center
 
-                hover:bg-blue-500
+                hover:bg-blue-600
                 hover:text-white
 
                 transition-all duration-300
@@ -571,11 +546,11 @@ const Services = () => {
                 dark:border-white/10
 
                 bg-white
-                dark:bg-white/[0.06]
+                dark:bg-[#101010]
 
                 flex items-center justify-center
 
-                hover:bg-blue-500
+                hover:bg-blue-600
                 hover:text-white
 
                 transition-all duration-300
@@ -591,7 +566,9 @@ const Services = () => {
         </div>
 
       </div>
-      <Contact/>
+      <div className="mt-10 md:mt-12">
+        <Contact />
+      </div>
 
     </section>
 

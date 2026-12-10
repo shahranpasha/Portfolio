@@ -64,24 +64,24 @@ const stats = [
 
 const services = [
   {
+    icon: "🌐",
+    title: "Website Development",
+    desc: "Modern, responsive business websites with a refined visual identity, intuitive navigation and a smooth user experience.",
+    points: [
+      "Custom responsive layouts",
+      "Modern UI and interactions",
+      "SEO-friendly structure",
+    ],
+  },
+  {
     icon: "💻",
-    title: "Modern Website Development",
-    desc: "Responsive and modern business websites with premium UI and smooth user experience.",
-  },
-  {
-    icon: "⚡",
-    title: "Full Stack Web Apps",
-    desc: "Scalable MERN stack applications with authentication, dashboards and APIs.",
-  },
-  {
-    icon: "🎨",
-    title: "UI/UX Design",
-    desc: "Clean and modern interface design focused on performance and visual aesthetics.",
-  },
-  {
-    icon: "🚀",
-    title: "Deployment & Optimization",
-    desc: "Deployment on Vercel, Render and Hostinger with SEO and performance optimization.",
+    title: "Full Stack Development",
+    desc: "Scalable MERN stack applications built with reliable APIs, secure authentication and practical admin dashboards.",
+    points: [
+      "MERN stack applications",
+      "REST API development",
+      "Authentication and dashboards",
+    ],
   },
 ];
 const projects = [
@@ -170,7 +170,7 @@ const nextProject = () => {
       {/* HERO */}
       <section
         className="
-        min-h-screen
+        min-h-[88vh]
         relative
         overflow-hidden
         "
@@ -193,7 +193,7 @@ const nextProject = () => {
           relative z-10
           max-w-7xl mx-auto
           px-8 lg:px-20
-          pt-40
+          pt-28 md:pt-32
 
           flex flex-col
           lg:flex-row
@@ -210,7 +210,7 @@ const nextProject = () => {
               className="
               text-sm uppercase
               tracking-[4px]
-              text-blue-500
+              text-black-500
               mb-5
               "
             >
@@ -224,8 +224,8 @@ const nextProject = () => {
               leading-tight
               "
             >
-              Mohd <br />
-              <span className="text-blue-500">Shahran</span> Turki
+              Mohd  
+              <span className="text-blue-900"> Shahran</span> <br /> Turki
             </h1>
 
             <h2
@@ -247,8 +247,8 @@ const nextProject = () => {
               dark:text-gray-400
               text-base
               leading-relaxed
-              max-w-2xl
-              font-mono
+              max-w-2xl font-normal
+              
               "
             >
               Designing and building modern web applications with clarity,
@@ -399,7 +399,7 @@ const nextProject = () => {
       </section>
 
       {/* STATS */}
-      <section ref={ref} className="py-32">
+      <section ref={ref} className="py-16 md:py-20">
         <div
           className="
           max-w-7xl mx-auto
@@ -438,20 +438,20 @@ const nextProject = () => {
       {/* SERVICES */}
       <section
         className="
-  py-32 px-6 md:px-8
+  py-16 md:py-20 px-6 md:px-8
 
-  bg-[#f5f5f7]
-  dark:bg-[#0b0b12]
+  bg-[#ffffff]
+  dark:bg-[#0A0A0A]
 
   transition-colors duration-500
   "
       >
         <div className="max-w-7xl mx-auto">
           {/* HEADING */}
-          <div className="text-center mb-20">
+          <div className="text-center mb-12">
             <p
               className="
-        text-violet-500
+        text-blue-500
         uppercase
         tracking-[4px]
         font-semibold
@@ -495,20 +495,20 @@ const nextProject = () => {
           rounded-[32px]
 
           border border-black/10
-          dark:border-violet-500/20
+          dark:border-blue-500/20
 
           bg-white
-          dark:bg-[#141421]
+          dark:bg-[#111111]
 
           p-6
 
           overflow-hidden
 
           shadow-[0_10px_40px_rgba(0,0,0,0.08)]
-          dark:shadow-[0_10px_40px_rgba(124,58,237,0.08)]
+          dark:shadow-[0_10px_40px_rgba(59,130,246,0.08)]
 
           hover:-translate-y-3
-          hover:border-violet-500/40
+          hover:border-blue-500/40
 
           transition-all duration-500
           "
@@ -528,13 +528,13 @@ const nextProject = () => {
                 {/* ICON */}
                 <div
                   className="
-            w-14 h-14
+            w-12 h-12
 
-            rounded-2xl
+            rounded-xl
 
-            bg-violet-500/10
+            bg-blue-500/10
 
-            border border-violet-500/20
+            border border-blue-500/20
 
             flex items-center justify-center
 
@@ -568,7 +568,7 @@ const nextProject = () => {
             w-20 h-[4px]
 
             rounded-full
-            bg-violet-500
+            bg-blue-500
             "
                 />
 
@@ -586,8 +586,31 @@ const nextProject = () => {
                 >
                   {service.desc}
                 </p>
+
+                {/* SERVICE FEATURES */}
+                <ul className="mt-6 space-y-3">
+                  {service.points.map((point, pointIndex) => (
+                    <li
+                      key={pointIndex}
+                      className="flex items-start gap-3 text-sm text-zinc-600 dark:text-zinc-400"
+                    >
+                      <span className="mt-1 text-blue-500">✓</span>
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
+          </div>
+
+          {/* VIEW ALL SERVICES */}
+          <div className="mt-10 flex justify-center">
+            <a
+              href="/services"
+              className="inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white px-6 py-3 text-sm font-semibold text-zinc-900 transition-all duration-300 hover:border-blue-500 hover:bg-blue-500 hover:text-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:hover:border-blue-500"
+            >
+              View All Services <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
       </section>
@@ -597,17 +620,17 @@ const nextProject = () => {
   className="
   relative
 
-  min-h-[95vh]
+  min-h-0
 
-  pt-24
-  pb-24
+  pt-16
+  pb-16
 
   px-4 md:px-10
 
   overflow-hidden
 
-  bg-[#f5f5f7]
-  dark:bg-[#070b1a]
+  bg-[#ffffff]
+  dark:bg-[#0A0A0A]
   "
 >
   {/* GRID */}
@@ -735,7 +758,7 @@ const nextProject = () => {
         dark:border-white/10
 
         bg-white/80
-        dark:bg-[#0d1224]/90
+        dark:bg-[#111111]/90
 
         backdrop-blur-xl
 
@@ -765,7 +788,7 @@ const nextProject = () => {
 
           aspect-[1920/1030]
 
-          bg-[#0b1120]
+          bg-[#0A0A0A]
 
           flex items-center justify-center
           "
@@ -1039,10 +1062,10 @@ const nextProject = () => {
       {/* RESUME */}
       <section
         className="
-  py-32 px-6 md:px-8
+  py-16 md:py-20 px-6 md:px-8
 
-  bg-[#f5f5f7]
-  dark:bg-[#0b0b12]
+  bg-[#ffffff]
+  dark:bg-[#0A0A0A]
 
   transition-colors duration-500
   "
@@ -1065,15 +1088,15 @@ const nextProject = () => {
       rounded-[32px]
 
       border border-black/10
-      dark:border-violet-500/20
+      dark:border-blue-500/20
 
       bg-white
-      dark:bg-[#141421]
+      dark:bg-[#111111]
 
-      p-6 md:p-10
+      p-6 md:p-8
 
-      shadow-[0_10px_40px_rgba(0,0,0,0.08)]
-      dark:shadow-[0_10px_40px_rgba(124,58,237,0.08)]
+      shadow-[0_12px_36px_rgba(0,0,0,0.06)]
+      dark:shadow-[0_10px_40px_rgba(59,130,246,0.08)]
 
       transition-all duration-500
       overflow-hidden
@@ -1087,23 +1110,23 @@ const nextProject = () => {
 
         bg-gradient-to-r
         from-transparent
-        via-violet-500
+        via-blue-500
         to-transparent
         "
             />
 
             {/* HEADER */}
-            <div className="mb-12">
-              <div className="flex items-center gap-5">
+            <div className="mb-8">
+              <div className="flex items-center gap-4">
                 <div
                   className="
-            w-14 h-14
+            w-12 h-12
 
-            rounded-2xl
+            rounded-xl
 
-            bg-violet-500/10
+            bg-blue-500/10
 
-            border border-violet-500/20
+            border border-blue-500/20
 
             flex items-center justify-center
 
@@ -1116,7 +1139,7 @@ const nextProject = () => {
                 <div>
                   <h2
                     className="
-              text-5xl font-bold
+              text-3xl md:text-4xl font-bold tracking-tight
 
               text-zinc-900
               dark:text-white
@@ -1127,12 +1150,12 @@ const nextProject = () => {
 
                   <div
                     className="
-              mt-4
-              w-28
-              h-[4px]
+              mt-3
+              w-16
+              h-[3px]
 
               rounded-full
-              bg-violet-500
+              bg-blue-500
               "
                   />
                 </div>
@@ -1140,35 +1163,35 @@ const nextProject = () => {
             </div>
 
             {/* CARDS */}
-            <div className="space-y-8">
+            <div className="space-y-4">
               {/* BTECH */}
               <div
                 className="
-          rounded-3xl
+          rounded-2xl
 
           border border-black/10
-          dark:border-violet-500/20
+          dark:border-white/10
 
-          bg-black/[0.02]
-          dark:bg-white/[0.02]
+          bg-zinc-50
+          dark:bg-white/[0.025]
 
-          p-6
+          p-5 md:p-6
 
-          hover:scale-[1.02]
-          hover:border-violet-500/40
+          hover:-translate-y-1
+          hover:border-blue-500/40
 
           transition-all duration-500
           "
               >
-                <p className="text-violet-500 font-semibold text-sm">
+                <p className="text-blue-500 font-semibold text-sm">
                   2023 - Present
                 </p>
 
                 <h3
                   className="
-            mt-5
+            mt-3
 
-            text-2xl font-bold
+            text-xl md:text-2xl font-bold
 
             text-zinc-900
             dark:text-white
@@ -1181,9 +1204,9 @@ const nextProject = () => {
 
                 <p
                   className="
-            mt-6
+            mt-3
 
-            text-base leading-relaxed
+            text-sm md:text-base leading-relaxed
 
             text-zinc-600
             dark:text-zinc-400
@@ -1197,29 +1220,29 @@ const nextProject = () => {
               {/* CERTIFICATE */}
               <div
                 className="
-          rounded-3xl
+          rounded-2xl
 
           border border-black/10
-          dark:border-violet-500/20
+          dark:border-white/10
 
-          bg-black/[0.02]
-          dark:bg-white/[0.02]
+          bg-zinc-50
+          dark:bg-white/[0.025]
 
-          p-6
+          p-5 md:p-6
 
-          hover:scale-[1.02]
-          hover:border-violet-500/40
+          hover:-translate-y-1
+          hover:border-blue-500/40
 
           transition-all duration-500
           "
               >
-                <p className="text-violet-500 font-semibold text-sm">2024</p>
+                <p className="text-blue-500 font-semibold text-sm">2024</p>
 
                 <h3
                   className="
-            mt-5
+            mt-3
 
-            text-2xl font-bold
+            text-xl md:text-2xl font-bold
 
             text-zinc-900
             dark:text-white
@@ -1230,9 +1253,9 @@ const nextProject = () => {
 
                 <p
                   className="
-            mt-6
+            mt-3
 
-            text-base leading-relaxed
+            text-sm md:text-base leading-relaxed
 
             text-zinc-600
             dark:text-zinc-400
@@ -1246,29 +1269,29 @@ const nextProject = () => {
               {/* CERTIFICATE */}
               <div
                 className="
-          rounded-3xl
+          rounded-2xl
 
           border border-black/10
-          dark:border-violet-500/20
+          dark:border-white/10
 
-          bg-black/[0.02]
-          dark:bg-white/[0.02]
+          bg-zinc-50
+          dark:bg-white/[0.025]
 
-          p-6
+          p-5 md:p-6
 
-          hover:scale-[1.02]
-          hover:border-violet-500/40
+          hover:-translate-y-1
+          hover:border-blue-500/40
 
           transition-all duration-500
           "
               >
-                <p className="text-violet-500 font-semibold text-sm">2025</p>
+                <p className="text-blue-500 font-semibold text-sm">2025</p>
 
                 <h3
                   className="
-            mt-5
+            mt-3
 
-            text-2xl font-bold
+            text-xl md:text-2xl font-bold
 
             text-zinc-900
             dark:text-white
@@ -1279,9 +1302,9 @@ const nextProject = () => {
 
                 <p
                   className="
-            mt-6
+            mt-3
 
-            text-base leading-relaxed
+            text-sm md:text-base leading-relaxed
 
             text-zinc-600
             dark:text-zinc-400
@@ -1302,15 +1325,15 @@ const nextProject = () => {
       rounded-[32px]
 
       border border-black/10
-      dark:border-violet-500/20
+      dark:border-blue-500/20
 
       bg-white
-      dark:bg-[#141421]
+      dark:bg-[#111111]
 
-      p-6 md:p-10
+      p-6 md:p-8
 
-      shadow-[0_10px_40px_rgba(0,0,0,0.08)]
-      dark:shadow-[0_10px_40px_rgba(124,58,237,0.08)]
+      shadow-[0_12px_36px_rgba(0,0,0,0.06)]
+      dark:shadow-[0_10px_40px_rgba(59,130,246,0.08)]
 
       transition-all duration-500
       overflow-hidden
@@ -1324,23 +1347,23 @@ const nextProject = () => {
 
         bg-gradient-to-r
         from-transparent
-        via-violet-500
+        via-blue-500
         to-transparent
         "
             />
 
             {/* HEADER */}
-            <div className="mb-12">
-              <div className="flex items-center gap-5">
+            <div className="mb-8">
+              <div className="flex items-center gap-4">
                 <div
                   className="
-            w-14 h-14
+            w-12 h-12
 
-            rounded-2xl
+            rounded-xl
 
-            bg-violet-500/10
+            bg-blue-500/10
 
-            border border-violet-500/20
+            border border-blue-500/20
 
             flex items-center justify-center
 
@@ -1353,7 +1376,7 @@ const nextProject = () => {
                 <div>
                   <h2
                     className="
-              text-5xl font-bold
+              text-3xl md:text-4xl font-bold tracking-tight
 
               text-zinc-900
               dark:text-white
@@ -1364,12 +1387,12 @@ const nextProject = () => {
 
                   <div
                     className="
-              mt-4
-              w-28
-              h-[4px]
+              mt-3
+              w-16
+              h-[3px]
 
               rounded-full
-              bg-violet-500
+              bg-blue-500
               "
                   />
                 </div>
@@ -1381,31 +1404,31 @@ const nextProject = () => {
               {/* ELITE */}
               <div
                 className="
-          rounded-3xl
+          rounded-2xl
 
           border border-black/10
-          dark:border-violet-500/20
+          dark:border-white/10
 
-          bg-black/[0.02]
-          dark:bg-white/[0.02]
+          bg-zinc-50
+          dark:bg-white/[0.025]
 
-          p-6
+          p-5 md:p-6
 
-          hover:scale-[1.02]
-          hover:border-violet-500/40
+          hover:-translate-y-1
+          hover:border-blue-500/40
 
           transition-all duration-500
           "
               >
-                <p className="text-violet-500 font-semibold text-sm">
+                <p className="text-blue-500 font-semibold text-sm">
                   2025 - Present
                 </p>
 
                 <h3
                   className="
-            mt-5
+            mt-3
 
-            text-2xl font-bold
+            text-xl md:text-2xl font-bold
 
             text-zinc-900
             dark:text-white
@@ -1414,15 +1437,15 @@ const nextProject = () => {
                   Elite Design Arcvibe
                 </h3>
 
-                <p className="mt-3 text-violet-500 text-base font-medium">
+                <p className="mt-3 text-blue-500 text-base font-medium">
                   Self Employed
                 </p>
 
                 <p
                   className="
-            mt-6
+            mt-3
 
-            text-base leading-relaxed
+            text-sm md:text-base leading-relaxed
 
             text-zinc-600
             dark:text-zinc-400
@@ -1439,16 +1462,16 @@ const nextProject = () => {
   className="
   rounded-3xl
   border border-black/10
-  dark:border-violet-500/20
+  dark:border-blue-500/20
   bg-black/[0.02]
   dark:bg-white/[0.02]
   p-6
   hover:scale-[1.02]
-  hover:border-violet-500/40
+  hover:border-blue-500/40
   transition-all duration-500
   "
 >
-  <p className="text-violet-500 font-semibold text-sm">
+  <p className="text-blue-500 font-semibold text-sm">
     May 2025 – Jul 2025
   </p>
 
@@ -1463,7 +1486,7 @@ const nextProject = () => {
     Ruhi Interiors W.L.L.
   </h3>
 
-  <p className="mt-3 text-violet-500 font-medium">
+  <p className="mt-3 text-blue-500 font-medium">
     MERN Stack Developer Intern
   </p>
 
@@ -1498,12 +1521,12 @@ const nextProject = () => {
   rounded-xl
 
   border
-  border-violet-500/20
+  border-blue-500/20
 
-  bg-violet-500/10
-  hover:bg-violet-500
+  bg-blue-500/10
+  hover:bg-blue-500
 
-  text-violet-500
+  text-blue-500
   hover:text-white
 
   font-semibold
@@ -1512,7 +1535,7 @@ const nextProject = () => {
   transition-all
   duration-300
 
-  hover:shadow-[0_10px_30px_rgba(139,92,246,0.35)]
+  hover:shadow-[0_10px_30px_rgba(59,130,246,0.35)]
   hover:-translate-y-1
   "
 >
@@ -1542,16 +1565,16 @@ const nextProject = () => {
   className="
   rounded-3xl
   border border-black/10
-  dark:border-violet-500/20
+  dark:border-blue-500/20
   bg-black/[0.02]
   dark:bg-white/[0.02]
   p-6
   hover:scale-[1.02]
-  hover:border-violet-500/40
+  hover:border-blue-500/40
   transition-all duration-500
   "
 >
-  <p className="text-violet-500 font-semibold text-sm">
+  <p className="text-blue-500 font-semibold text-sm">
     April 2026 – June 2026  </p>
 
   <h3
@@ -1565,7 +1588,7 @@ const nextProject = () => {
     FinSwipX
   </h3>
 
-  <p className="mt-3 text-violet-500 font-medium">
+  <p className="mt-3 text-blue-500 font-medium">
     Full Stack Developer Intern
   </p>
 
@@ -1600,12 +1623,12 @@ const nextProject = () => {
   rounded-xl
 
   border
-  border-violet-500/20
+  border-blue-500/20
 
-  bg-violet-500/10
-  hover:bg-violet-500
+  bg-blue-500/10
+  hover:bg-blue-500
 
-  text-violet-500
+  text-blue-500
   hover:text-white
 
   font-semibold
@@ -1614,7 +1637,7 @@ const nextProject = () => {
   transition-all
   duration-300
 
-  hover:shadow-[0_10px_30px_rgba(139,92,246,0.35)]
+  hover:shadow-[0_10px_30px_rgba(59,130,246,0.35)]
   hover:-translate-y-1
   "
 >
@@ -1644,7 +1667,7 @@ const nextProject = () => {
       </section>
 
       {/* SKILLS */}
-      <section className="py-40 px-8">
+      <section className="py-20 md:py-24 px-6 md:px-8">
         <div
           className="
     max-w-7xl mx-auto
@@ -1659,12 +1682,12 @@ const nextProject = () => {
 
     backdrop-blur-xl
 
-    p-10 md:p-16
+    p-6 md:p-10
 
     grid grid-cols-1
     lg:grid-cols-2
 
-    gap-20
+    gap-10
     items-center
 
     relative
@@ -1955,9 +1978,9 @@ const nextProject = () => {
       </section>
 
       {/* TRUSTED SECTION */}
-      <section className="py-40 overflow-hidden">
+      <section className="py-20 md:py-24 overflow-hidden">
         {/* HEADING */}
-        <div className="text-center mb-24 px-6">
+        <div className="text-center mb-14 px-6">
           <p
             className="
       uppercase tracking-[5px]
@@ -2006,7 +2029,7 @@ const nextProject = () => {
 
       bg-gradient-to-r
       from-white
-      dark:from-[#050816]
+      dark:from-[#0A0A0A]
       to-transparent
       "
           />
@@ -2020,7 +2043,7 @@ const nextProject = () => {
 
       bg-gradient-to-l
       from-white
-      dark:from-[#050816]
+      dark:from-[#0A0A0A]
       to-transparent
       "
           />
@@ -2124,7 +2147,7 @@ const nextProject = () => {
                 },
 
                 {
-                  icon: <SiHostinger className="text-violet-400" />,
+                  icon: <SiHostinger className="text-blue-400" />,
                   name: "Hostinger",
                 },
 
@@ -2218,9 +2241,9 @@ const nextProject = () => {
       </section>
 
       {/* TESTIMONIALS */}
-      <section className="py-40 overflow-hidden">
+      <section className="py-20 md:py-24 overflow-hidden">
         {/* HEADING */}
-        <div className="text-center mb-20 px-6">
+        <div className="text-center mb-12 px-6">
           <p
             className="
       uppercase tracking-[5px]
@@ -2269,7 +2292,7 @@ const nextProject = () => {
 
       bg-gradient-to-r
       from-white
-      dark:from-[#050816]
+      dark:from-[#0A0A0A]
       to-transparent
       "
           />
@@ -2283,7 +2306,7 @@ const nextProject = () => {
 
       bg-gradient-to-l
       from-white
-      dark:from-[#050816]
+      dark:from-[#0A0A0A]
       to-transparent
       "
           />
