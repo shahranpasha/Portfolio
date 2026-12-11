@@ -367,10 +367,62 @@ const Navbar = () => {
         {/* MOBILE SOCIALS */}
         <div className="flex items-center gap-6 text-2xl">
 
-          <FaGithub />
-          <FaLinkedin />
-          <FaInstagram />
-          <FaFacebookF />
+          {/* GITHUB */}
+  <a
+    href="https://github.com/shahranpasha"
+    target="_blank"
+    className="
+    hover:text-gray-700
+    dark:hover:text-white
+
+    hover:scale-110
+    transition-all duration-300
+    "
+  >
+    <FaGithub />
+  </a>
+
+  {/* LINKEDIN */}
+  <a
+    href="https://www.linkedin.com/in/shahranpasha/"
+    target="_blank"
+    className="
+    hover:text-[#0077B5]
+
+    hover:scale-110
+    transition-all duration-300
+    "
+  >
+    <FaLinkedin />
+  </a>
+
+  {/* INSTAGRAM */}
+  <a
+    href="https://www.instagram.com/shahranpashaa/"
+    target="_blank"
+    className="
+    hover:text-[#E1306C]
+
+    hover:scale-110
+    transition-all duration-300
+    "
+  >
+    <FaInstagram />
+  </a>
+
+  {/* FACEBOOK */}
+  <a
+    href="https://www.facebook.com/shahranpasha04"
+    target="_blank"
+    className="
+    hover:text-[#1877F2]
+
+    hover:scale-110
+    transition-all duration-300
+    "
+  >
+    <FaFacebookF />
+  </a>
 
         </div>
 

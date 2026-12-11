@@ -107,7 +107,7 @@ const Footer = () => {
         <div className="mt-6 flex items-center justify-center gap-4">
           {/* GITHUB */}
           <a
-            href="#"
+            href="https://github.com/shahranpasha"
             className="
               w-10 h-10 rounded-xl
               border border-gray-200 dark:border-white/10
@@ -124,7 +124,7 @@ const Footer = () => {
 
           {/* LINKEDIN */}
           <a
-            href="#"
+            href="https://www.linkedin.com/in/shahranpasha/"
             className="
               w-10 h-10 rounded-xl
               border border-gray-200 dark:border-white/10
@@ -141,7 +141,7 @@ const Footer = () => {
 
           {/* INSTAGRAM */}
           <a
-            href="#"
+            href="https://www.instagram.com/shahranpashaa/"
             className="
               w-10 h-10 rounded-xl
               border border-gray-200 dark:border-white/10
@@ -160,7 +160,7 @@ const Footer = () => {
 
           {/* FACEBOOK */}
           <a
-            href="#"
+            href="https://www.facebook.com/shahranpasha04"
             className="
               w-10 h-10 rounded-xl
               border border-gray-200 dark:border-white/10
